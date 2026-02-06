@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para mi niña especial</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background: linear-gradient(135deg, #fce4ec 0%, #e1bee7 100%); /* Rosa y Morado */
+            font-family: 'Arial', sans-serif;
+            overflow: hidden;
+            text-align: center;
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 40px;
+            border-radius: 30px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+            z-index: 10;
+            max-width: 400px;
+            width: 90%;
+            border: 2px solid #ba68c8;
+        }
+
+        h1 { color: #880e4f; font-size: 26px; }
+
+        .botones {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+            margin-top: 20px;
+            min-height: 160px;
+            justify-content: center;
+        }
+
+        #btnSi {
+            background-color: #ec407a;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 50px;
+            font-size: 20px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        #btnNo {
+            background-color: #9c27b0;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 50px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        #mensajeFinal { display: none; }
+
+        .frase-romantica {
+            color: #4a148c;
+            font-size: 18px;
+            font-style: italic;
+            margin: 20px 0;
+        }
+
+        .heart {
+            position: absolute;
+            color: #ec407a;
+            animation: move linear infinite;
+        }
+
+        @keyframes move {
+            0% { transform: translateY(100vh); opacity: 1; }
+            100% { transform: translateY(-10vh); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div id="contenidoPrincipal">
+            <h1>🌸 ¿Quieres ser mi 14 de Febrero? 🌸</h1>
+            <div class="botones">
+                <button id="btnSi">¡SÍ, ACEPTO! 💖</button>
+                <button id="btnNo">No</button>
+            </div>
+        </div>
+
+        <div id="mensajeFinal">
+            <h1>✨ ¡SABÍA QUE DIRÍAS QUE SÍ! ✨</h1>
+            <p class="frase-romantica">"Quiero que seas mi estrella favorita, esa que nunca deja de brillar."</p>
+            
+            <div id="reproductor"></div>
+        </div>
+    </div>
+
+    <script>
+        const btnSi = document.getElementById('btnSi');
+        const btnNo = document.getElementById('btnNo');
+        const principal = document.getElementById('contenidoPrincipal');
+        const final = document.getElementById('mensajeFinal');
+        const reproductor = document.getElementById('reproductor');
+
+        let siScale = 1;
+        let noScale = 1;
+
+        // Botón NO se achica y SÍ crece
+        btnNo.addEventListener('click', () => {
+            siScale += 0.5;
+            noScale -= 0.15;
+            btnSi.style.transform = `scale(${siScale})`;
+            if (noScale > 0.3) {
+                btnNo.style.transform = `scale(${noScale})`;
+            } else {
+                btnNo.style.display = 'none';
+            }
+        });
+
+        // Al decir SÍ, aparece la música
+        btnSi.addEventListener('click', () => {
+            principal.style.display = 'none';
+            final.style.display = 'block';
+            
+            // Insertamos el reproductor de Fonseca
+            reproductor.innerHTML = `<iframe style="border-radius:12px" src="https://open.spotify.com/embed/track/1I7mDCOkG2SjD1vC50f5pM?utm_source=generator&autoplay=1" width="100%" height="152" frameBorder="0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>`;
+            
+            crearLluviaCorazones();
+        });
+
+        function crearLluviaCorazones() {
+            for (let i = 0; i < 40; i++) {
+                const heart = document.createElement('div');
+                heart.innerHTML = '❤️';
+                heart.className = 'heart';
+                heart.style.left = Math.random() * 100 + 'vw';
+                heart.style.animationDuration = (Math.random() * 3 + 2) + 's';
+                document.body.appendChild(heart);
+            }
+        }
+    </script>
+</body>
+</html>
